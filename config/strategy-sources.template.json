@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Local private strategy source registry. Copy to ~/.config/opencode/strategy-sources.json and populate with authorized ARL strategy locations. Do not commit private identifiers to public repositories.",
+  "rootFolderId": "<authorized-drive-root-folder-id>",
+  "corporateStrategyFolder": "<corporate-strategy-folder-name-or-id>",
+  "sbuStrategyFolder": "<sbu-strategy-folder-name-or-id>",
+  "sbuFolderMap": {
+    "<SBU_CODE>": { "name": "<SBU name>", "folderId": "<folder-id>", "strategyFileId": "<optional-file-id>" }
+  },
+  "approvedStatusFields": ["approvalStatus", "status", "approvedBy", "effectiveDate", "version"],
+  "notes": "Use only authorized sources. Never commit real identifiers to a public repo."
+}

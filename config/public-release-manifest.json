@@ -1,0 +1,54 @@
+{
+  "manifestVersion": "1.0",
+  "publicReleaseStatus": "owner-approval-required",
+  "excludeFromPublicDistribution": [
+    "skills/process-design",
+    "skills/google-workspace-ops",
+    "skills/agent-self-evaluation",
+    "skills/local-ocr"
+  ],
+  "privateInstallPaths": [
+    "~/.agents/skills/process-design",
+    "~/.agents/skills/google-workspace-ops",
+    "~/.agents/skills/agent-self-evaluation",
+    "~/.agents/skills/local-ocr"
+  ],
+  "reason": "Third-party redistribution licensing/ownership not verified; excluded from public distribution per THIRD_PARTY_NOTICES.md.",
+  "includedPublicComponents": [
+    "agent/ARL-Governance-Lens.md",
+    "skills/arl-governance-lens/SKILL.md",
+    "bin/install.js",
+    "config/",
+    "scripts/",
+    "tests/",
+    "samples/",
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "coreSkill": "arl-governance-lens",
+  "optionalSkills": [
+    {
+      "skill": "process-design",
+      "required": false,
+      "functionalityWithoutIt": "Built-in Mode 1 Lens 4 process-design criteria apply; skill absence recorded as optional not installed"
+    },
+    {
+      "skill": "google-workspace-ops",
+      "required": false,
+      "functionalityWithoutIt": "No impact on either mode; Google Workspace is optional and no specific Google account or OAuth is required"
+    },
+    {
+      "skill": "agent-self-evaluation",
+      "required": false,
+      "functionalityWithoutIt": "No impact on evidence or mode outputs; optional post-run self-check omitted"
+    },
+    {
+      "skill": "local-ocr",
+      "required": false,
+      "functionalityWithoutIt": "Scanned/image-only documents cannot be OCR'd via local-ocr; limitation reported, no text fabricated"
+    }
+  ],
+  "googleWorkspaceDependency": "optional-none"
+}

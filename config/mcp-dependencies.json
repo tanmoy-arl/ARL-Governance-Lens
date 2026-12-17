@@ -1,0 +1,241 @@
+{
+  "manifestVersion": "1.0",
+  "description": "Version-controlled MCP dependency manifest for ARL-Governance-Lens. Contains approved installation methods and distribution-safe connection templates (no credentials, no developer-local absolute paths). Installer bin/install.js reads this manifest to detect missing MCP integrations, install local packages, configure remote MCP connections, and run read-only verification.",
+  "policy": {
+    "oneTimeUserAuthorizationRequired": true,
+    "backupConfigBeforeModify": true,
+    "preserveExistingWorkingEntries": true,
+    "idempotent": true,
+    "credentialsStoredOutsideRepositoryOnly": true,
+    "googleWorkspaceRequired": false,
+    "googleWorkspaceNote": "Google Workspace / Gmail / Calendar are optional and never required by this manifest. No Google OAuth is requested.",
+    "enterprisePackageDistribution": "Authenticated private GitHub release assets (user-supplied GitHub token with read access); repositories remain private and no proprietary source is redistributed."
+  },
+  "dependencies": [
+    {
+      "id": "ARL-CMS",
+      "required": true,
+      "requiredForModes": [
+        "Mode 1 Lens 3",
+        "Mode 2"
+      ],
+      "purpose": "Regulatory discovery: 584-requirement compliance catalogue, Bangladesh legal risk lookup, official law metadata.",
+      "installType": "local-package",
+      "package": {
+        "name": "arl-cms-mcp",
+        "version": "1.2.0",
+        "approvedSource": "https://api.github.com/repos/tanmoy-arl/arl-cms-mcp/releases/assets/655009278",
+        "approvedSourceDocumentedIn": "Verified via authenticated GitHub release metadata (release v1.2.0 asset arl-cms-mcp-1.2.0.tgz; SHA-256 matches)",
+        "mirrorFilename": "arl-cms-mcp-1.2.0.tgz",
+        "sha256": "8dcd51cc1d6be228c0f076f202172211624788eb1e44f1efe375c2f150f4628b",
+        "browserUrl": "https://github.com/tanmoy-arl/arl-cms-mcp/releases/download/v1.2.0/arl-cms-mcp-1.2.0.tgz",
+        "distributionType": "authenticated-github-release-asset",
+        "repository": "tanmoy-arl/arl-cms-mcp",
+        "repositoryVisibility": "private",
+        "releaseTag": "v1.2.0",
+        "auth": {
+          "required": true,
+          "type": "bearer",
+          "envVar": "ARL_GITHUB_TOKEN",
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "Supply your own GitHub token with read access to the private ARL MCP package repositories (read access must be granted by the ARL platform owner). The token is used only for the authenticated package download; it is never written to config, logs or reports. Do not reuse another person's token."
+        }
+      },
+      "installDir": "{{HOME}}/.config/opencode/mcp/arl-cms-mcp",
+      "connection": {
+        "type": "local",
+        "command": [
+          "node",
+          "{{INSTALL_DIR}}/node_modules/arl-cms-mcp/server-arl-cms.js"
+        ],
+        "enabled": true,
+        "environment": {
+          "ARL_CMS_DMS_TREE": "{{HOME}}/.config/opencode/mcp/arl-dms-mcp/node_modules/arl-dms-mcp/data/tree.json"
+        }
+      },
+      "auth": {
+        "required": false
+      },
+      "requiredTools": [
+        "cms_stats",
+        "cms_list_requirements",
+        "cms_get_requirement",
+        "cms_bdlaws_act"
+      ],
+      "verification": {
+        "method": "stdio",
+        "readOnlyTool": "cms_stats",
+        "arguments": {}
+      },
+      "affectedCapabilitiesIfUnavailable": [
+        "Mode 1 Lens 3 domain-specific regulatory alignment blocked (cannot query ARL-CMS requirement catalogue).",
+        "Mode 2 regulatory discovery blocked (no ARL-CMS requirement records/ids; minimum evidence test may fail)."
+      ]
+    },
+    {
+      "id": "ARL-DMS",
+      "required": true,
+      "requiredForModes": [
+        "Mode 1 Lens 2/3",
+        "Mode 2"
+      ],
+      "purpose": "Internal policy/SOP discovery, legal compliance workbook records, document details and text fetch.",
+      "installType": "local-package",
+      "package": {
+        "name": "arl-dms-mcp",
+        "version": "1.5.0",
+        "approvedSource": "https://api.github.com/repos/tanmoy-arl/arl-dms-mcp/releases/assets/537598440",
+        "approvedSourceDocumentedIn": "Verified via authenticated GitHub release metadata (release v1.5.0 asset arl-dms-mcp-1.5.0.tgz; SHA-256 matches)",
+        "mirrorFilename": "arl-dms-mcp-1.5.0.tgz",
+        "sha256": "9a2f5166a6230f77fdac62555247a67544560781107115e13ba0018d5717036d",
+        "browserUrl": "https://github.com/tanmoy-arl/arl-dms-mcp/releases/download/v1.5.0/arl-dms-mcp-1.5.0.tgz",
+        "distributionType": "authenticated-github-release-asset",
+        "repository": "tanmoy-arl/arl-dms-mcp",
+        "repositoryVisibility": "private",
+        "releaseTag": "v1.5.0",
+        "auth": {
+          "required": true,
+          "type": "bearer",
+          "envVar": "ARL_GITHUB_TOKEN",
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "Supply your own GitHub token with read access to the private ARL MCP package repositories (read access must be granted by the ARL platform owner). The token is used only for the authenticated package download; it is never written to config, logs or reports. Do not reuse another person's token."
+        }
+      },
+      "installDir": "{{HOME}}/.config/opencode/mcp/arl-dms-mcp",
+      "connection": {
+        "type": "local",
+        "command": [
+          "node",
+          "{{INSTALL_DIR}}/node_modules/arl-dms-mcp/server-arl-dms.js"
+        ],
+        "enabled": true,
+        "environment": {
+          "DMS_BOOTSTRAP": "0"
+        },
+        "environmentNotes": "DMS_BOOTSTRAP=0 prevents the DMS package from auto-cloning external repos, auto-installing unrelated agents/skills, or injecting unrelated companion MCPs. Database credentials for optional dms_risk_lookup are not required for core Mode 1/Mode 2 discovery and are intentionally not stored in this manifest."
+      },
+      "auth": {
+        "required": false
+      },
+      "requiredTools": [
+        "dms_stats",
+        "dms_search",
+        "dms_details",
+        "dms_fetch",
+        "dms_legal_requirement"
+      ],
+      "verification": {
+        "method": "stdio",
+        "readOnlyTool": "dms_stats",
+        "arguments": {}
+      },
+      "affectedCapabilitiesIfUnavailable": [
+        "Mode 1 internal compliance alignment and ISO cross-document verification limited/blocked.",
+        "Mode 2 internal policy/SOP discovery and legal-workbook evidence blocked (minimum evidence test may fail for internal evidence)."
+      ]
+    },
+    {
+      "id": "ARL-Strategy",
+      "required": true,
+      "requiredForModes": [
+        "Mode 1 Lens 1"
+      ],
+      "purpose": "Authorized corporate/SBU strategy retrieval for Mode 1 strategic alignment (Lens 1). Not required for Mode 2 obligation discovery.",
+      "installType": "remote",
+      "connection": {
+        "type": "remote",
+        "url": "https://akij-drive-mcp.onrender.com/mcp",
+        "oauth": false,
+        "enabled": true
+      },
+      "auth": {
+        "required": false,
+        "method": "none"
+      },
+      "requiredTools": [
+        "drive_get_root",
+        "drive_read_file",
+        "drive_folder_tree",
+        "drive_get_file_metadata"
+      ],
+      "verification": {
+        "method": "http",
+        "readOnlyTool": "drive_get_root",
+        "arguments": {}
+      },
+      "affectedCapabilitiesIfUnavailable": [
+        "Mode 1 Lens 1 corporate/SBU strategic alignment cannot retrieve strategy sources (STRATEGY EXTRACTION LIMITATION reported).",
+        "Mode 2 is not affected."
+      ]
+    },
+    {
+      "id": "ARL-RoleProfile",
+      "required": true,
+      "requiredForModes": [
+        "Mode 2 role context",
+        "Mode 1 Lens 6"
+      ],
+      "purpose": "Authoritative role profiles (role context/attribution and Lens 6 accountability/authority assessment).",
+      "installType": "remote",
+      "connection": {
+        "type": "remote",
+        "url": "https://arl-roleprofile.akij-role-profiles.workers.dev/mcp",
+        "enabled": true,
+        "headers": {
+          "Authorization": "Bearer {{ARL_ROLEPROFILE_TOKEN}}"
+        }
+      },
+      "auth": {
+        "required": true,
+        "type": "bearer",
+        "envVar": "ARL_ROLEPROFILE_TOKEN",
+        "header": "Authorization",
+        "prefix": "Bearer ",
+        "help": "ARL-RoleProfile keys are administrator-issued — there is no self-service login or token-generation URL. Request a key scoped to your function from the ARL platform key administrator. For Admin / Facility Manager request the 'hc' team key (scope: hc, admin) or the 'exec' key (scope: all roles). Keys expire after 90 days; renewal is by a new key; revoked/expired keys return HTTP 403. Supply your own key via ARL_ROLEPROFILE_TOKEN or enter it at the hidden prompt. Never reuse another person's key.",
+        "issuance": "administrator_issued",
+        "selfServiceAvailable": false,
+        "officialTokenUrl": null,
+        "scopeGuidance": "Tokens are key-gated (no login/identity): the ARL platform key administrator generates scoped keys. Admin / Facility Manager roles require the 'hc' team key (scope: hc, admin) or the 'exec' key (scope: all roles).",
+        "validity": "90 days from issuance",
+        "renewal": "Issued as a new key; the old key is not extended.",
+        "revocation": "Set revoked=true in the Cloudflare KV key record or delete the record; effective on the next request.",
+        "reauthHelp": "Your ARL-RoleProfile key is expired, revoked or not recognised. Request a new scoped key from the ARL platform key administrator (no self-service token-generation URL exists; keys expire after 90 days and renewal is by issuing a new key; revocation is effective on the next request). Update ARL_ROLEPROFILE_TOKEN or re-enter it at the hidden installer prompt, then re-run verification."
+      },
+      "requiredTools": [
+        "list_roles",
+        "search_roles",
+        "get_role_profile",
+        "activate_role"
+      ],
+      "verification": {
+        "method": "http",
+        "readOnlyTool": "list_roles",
+        "arguments": {}
+      },
+      "affectedCapabilitiesIfUnavailable": [
+        "Mode 2 role context/attribution unavailable — role attribution Not evidenced (regulatory/internal discovery can continue per skill §3.2).",
+        "Mode 1 Lens 6 role accountability and authority assessment not assessed."
+      ]
+    }
+  ],
+  "notRequiredMcps": [
+    {
+      "id": "Google Workspace (G-Drive/G-Docs/G-Sheet/G-Mail/G-Calendar)",
+      "reason": "Optional only; never required by either core mode; no Google OAuth prompt."
+    },
+    {
+      "id": "ARL-MCP (ERP/DWH DataMart)",
+      "reason": "Not referenced by ARL-Governance-Lens Mode 1 or Mode 2 tools."
+    },
+    {
+      "id": "ARL-Source (GitLab)",
+      "reason": "Not referenced by ARL-Governance-Lens Mode 1 or Mode 2 tools."
+    },
+    {
+      "id": "ARL-InternalAudit / ARL-CCTV / akij-hr / other installed MCPs",
+      "reason": "Unrelated to the two core operating modes; never installed or configured by this bootstrap."
+    }
+  ]
+}

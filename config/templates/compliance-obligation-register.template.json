@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "3.1.0",
+  "generatedDate": "YYYY-MM-DD",
+  "organization": {
+    "entity": "",
+    "organizationalLevel": "",
+    "sbu": null,
+    "function": null,
+    "department": null,
+    "domain": null,
+    "subdomain": null,
+    "applicableSite": null
+  },
+  "roles": [],
+  "obligations": [],
+  "frequencyRecords": [],
+  "roleObligationRelationships": [],
+  "evidenceSources": []
+}

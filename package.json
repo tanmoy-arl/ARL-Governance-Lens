@@ -1,0 +1,27 @@
+{
+  "name": "arl-governance-lens",
+  "version": "3.3.0",
+  "description": "ARL Governance Lens 3.3 — enterprise-wide governance alignment review and compliance obligation/frequency intelligence agent for AKIJ Resource Limited (ARL Group), all existing and future SBUs, functions, departments, domains, sites and roles. Exactly two modes: Enterprise Governance Alignment Review and Compliance Obligation & Frequency Intelligence (Markdown, CSV, validated JSON). No task generation or scheduling.",
+  "bin": {
+    "arl-governance-lens": "bin/install.js"
+  },
+  "scripts": {
+    "test": "node tests/run_regression_tests.js",
+    "release:build": "node scripts/public_release.js build --git",
+    "release:verify": "node scripts/public_release.js verify dist/public-release",
+    "release:check-history": "node scripts/public_release.js check-history"
+  },
+  "files": [
+    "bin",
+    "agent",
+    "config",
+    "skills/arl-governance-lens",
+    "scripts",
+    "tests",
+    "samples",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "license": "MIT"
+}

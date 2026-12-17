@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arl-governance-lens/schemas/compliance-obligation-register.schema.json",
+  "title": "ARL Governance Lens Compliance Obligation and Frequency Register",
+  "version": "3.1.0",
+  "type": "object",
+  "required": ["schemaVersion", "generatedDate", "organization", "roles", "obligations", "frequencyRecords", "roleObligationRelationships", "evidenceSources"],
+  "properties": {
+    "schemaVersion": { "const": "3.1.0" },
+    "generatedDate": { "type": "string", "minLength": 1 },
+    "organization": {
+      "type": "object",
+      "required": ["entity", "organizationalLevel"],
+      "properties": {
+        "entity": { "type": "string" },
+        "organizationalLevel": { "type": "string" },
+        "sbu": { "type": ["string", "null"] },
+        "function": { "type": ["string", "null"] },
+        "department": { "type": ["string", "null"] },
+        "domain": { "type": ["string", "null"] },
+        "subdomain": { "type": ["string", "null"] },
+        "applicableSite": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["roleId", "roleTitle", "roleReviewStatus"],
+        "properties": {
+          "roleId": { "type": "string" },
+          "roleTitle": { "type": "string" },
+          "roleSource": { "type": ["string", "null"] },
+          "roleFetchDate": { "type": ["string", "null"] },
+          "roleReviewStatus": { "type": "string" },
+          "scope": { "type": ["string", "null"] },
+          "limitations": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "obligations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["obligationId", "entity", "organizationalLevel", "complianceCategory", "obligationDescription", "requiredComplianceAction", "source", "specificClauseOrSection", "sourceApprovalStatus", "applicability", "verificationStatus"],
+        "properties": {
+          "obligationId": { "type": "string", "pattern": "^OBL-[A-Z0-9-]+$" },
+          "entity": { "type": "string" },
+          "organizationalLevel": { "type": "string" },
+          "sbu": { "type": ["string", "null"] },
+          "function": { "type": ["string", "null"] },
+          "department": { "type": ["string", "null"] },
+          "domain": { "type": ["string", "null"] },
+          "subdomain": { "type": ["string", "null"] },
+          "applicableSite": { "type": ["string", "null"] },
+          "roleId": { "type": ["string", "null"] },
+          "roleTitle": { "type": ["string", "null"] },
+          "complianceCategory": { "type": "string" },
+          "obligationDescription": { "type": "string" },
+          "requiredComplianceAction": { "type": "string" },
+          "source": { "type": "string" },
+          "specificClauseOrSection": { "type": "string" },
+          "sourceVersion": { "type": ["string", "null"] },
+          "sourceEffectiveDate": { "type": ["string", "null"] },
+          "sourceApprovalStatus": { "type": "string" },
+          "applicability": { "type": "string" },
+          "roleResponsibilityClassification": { "type": ["string", "null"] },
+          "requiredComplianceEvidence": { "type": ["string", "null"] },
+          "escalationAuthority": { "type": ["string", "null"] },
+          "complianceRisk": { "type": ["string", "null"] },
+          "verificationStatus": { "type": "string" },
+          "sourceReference": { "type": ["string", "null"] },
+          "limitations": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "frequencyRecords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["frequencyRecordId", "relatedObligationId", "frequencyType", "originalSourceWording", "recurrenceType", "intervalValue", "intervalUnit", "calendarRecurrencePattern", "calendarAnchor", "eventTrigger", "relativePeriod", "relativePeriodUnit", "frequencyBasis", "exactSourceReference", "applicabilityConditions", "verificationStatus", "limitations"],
+        "properties": {
+          "frequencyRecordId": { "type": "string", "pattern": "^FR-[A-Z0-9-]+$" },
+          "relatedObligationId": { "type": "string" },
+          "frequencyType": { "type": "string", "enum": ["performance", "monitoring", "inspection", "verification", "review", "reporting", "submission", "renewal", "retention", "other"] },
+          "originalSourceWording": { "type": "string" },
+          "recurrenceType": { "type": "string", "enum": ["daily", "weekly", "interval_days", "monthly", "interval_months", "quarterly", "half_yearly", "annual", "multi_year", "calendar_occurrences", "retention_period", "continuous", "per_transaction", "event_triggered", "one_time", "calendar_recurrence", "not_specified", "proposed"] },
+          "occurrencesPerPeriod": { "type": ["integer", "null"], "minimum": 1 },
+          "occurrencePeriod": { "type": ["string", "null"], "enum": ["day", "week", "calendar_month", "calendar_quarter", "calendar_year", null] },
+          "occurrencesMinimum": { "type": ["boolean", "null"] },
+          "intervalValue": { "type": ["number", "null"] },
+          "intervalUnit": { "type": ["string", "null"] },
+          "calendarRecurrencePattern": { "type": ["string", "null"] },
+          "calendarAnchor": { "type": ["string", "null"] },
+          "eventTrigger": { "type": ["string", "null"] },
+          "relativePeriod": { "type": ["string", "number", "null"] },
+          "relativePeriodUnit": { "type": ["string", "null"] },
+          "frequencyBasis": { "type": "string", "enum": ["statutory_or_regulatory", "licence_or_permit_condition", "contractual", "approved_internal_policy", "approved_sop", "applicable_management_standard", "approved_management_decision", "recommended_monitoring_approach", "not_specified", "unverified"] },
+          "exactSourceReference": { "type": "string" },
+          "applicabilityConditions": { "type": ["string", "null"] },
+          "verificationStatus": { "type": "string" },
+          "limitations": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "roleObligationRelationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relationshipId", "obligationId", "roleId", "roleTitle", "responsibilityClassification", "verificationStatus"],
+        "properties": {
+          "relationshipId": { "type": "string", "pattern": "^ROR-[A-Z0-9-]+$" },
+          "obligationId": { "type": "string" },
+          "roleId": { "type": "string" },
+          "roleTitle": { "type": "string" },
+          "responsibilityClassification": { "type": "string", "enum": ["Accountable owner", "Responsible executor", "Contributor", "Reviewer", "Approver", "Assurer", "Oversight", "Escalation owner", "Not applicable", "Not evidenced"] },
+          "authoritySource": { "type": ["string", "null"] },
+          "verificationStatus": { "type": "string" },
+          "limitations": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "evidenceSources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sourceId", "sourceType", "title", "approvalStatus", "verificationStatus"],
+        "properties": {
+          "sourceId": { "type": "string" },
+          "sourceType": { "type": "string" },
+          "title": { "type": "string" },
+          "documentIdOrReference": { "type": ["string", "null"] },
+          "owner": { "type": ["string", "null"] },
+          "approvalStatus": { "type": "string" },
+          "version": { "type": ["string", "null"] },
+          "issueDate": { "type": ["string", "null"] },
+          "effectiveDate": { "type": ["string", "null"] },
+          "reviewDate": { "type": ["string", "null"] },
+          "expiryDate": { "type": ["string", "null"] },
+          "supersededStatus": { "type": ["string", "null"] },
+          "retrievalDate": { "type": ["string", "null"] },
+          "applicability": { "type": ["string", "null"] },
+          "evidenceQuality": { "type": ["string", "null"] },
+          "verificationStatus": { "type": "string" },
+          "limitations": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
